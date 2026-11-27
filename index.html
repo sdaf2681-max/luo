@@ -77,10 +77,10 @@
   </style>
   <script>
     !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', '1456837472495953');
+    fbq('init', '1455694026110549');
     fbq('track', 'PageView');
   </script>
-  <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1456837472495953&ev=PageView&noscript=1" alt="" /></noscript>
+  <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1455694026110549&ev=PageView&noscript=1" alt="" /></noscript>
 </head>
 <body>
   <main class="frame">
@@ -103,10 +103,10 @@
         <div class="gift-stage">
           <div class="unsealed-perks">
             <div class="unsealed-heading"><img src="./imgs/hezi.png" alt="Welcome Gift" /><div class="unlocked-title">Your Joining Gift Is Ready</div></div>
-            <div class="perk-list"><span>🎁 New User Bonus</span><span>⚡ Easy 1-Min Start</span><span>💬 24/7 Live Support</span></div>
+            <div class="perk-list"><span>🎁 VIP Welcome Pack</span><span>⚡ Easy 1-Min Start</span><span>💬 24/7 Live Support</span></div>
           </div>
         </div>
-        <a class="cta" data-cta href="https://t.me/ArzuBeeIndia/21" target="_blank" rel="noopener noreferrer">CLAIM WELCOME GIFT ON TELEGRAM →</a>
+        <a class="cta" data-cta href="#vip-access">UNLOCK VIP ACCESS &amp; GIFT →</a>
         <p class="pass-note">Instant access inside official channel · No fees required</p>
       </section>
 
@@ -159,8 +159,11 @@
       feature.addEventListener("click", () => trackEvent("feature_click"));
     });
     document.querySelectorAll("[data-cta]").forEach((link) => {
-      link.href = TELEGRAM_SUPPORT_URL;
-      link.addEventListener("click", () => trackEvent("contact_click"));
+      link.addEventListener("click", (e) => {
+        e.preventDefault();
+        trackEvent("contact_click");
+        window.open(TELEGRAM_SUPPORT_URL, "_blank", "noopener,noreferrer");
+      });
     });
 
     const policyContent = {
